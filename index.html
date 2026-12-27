@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#fff6e9">
 <meta name="nadira-release" content="V35-spatial-studio">
 <meta name="description" content="Nadira’s portfolio in data science and educational technology. Explore course design, interactive demos, custom AI skills and university research.">
-<title>Nadira · Seaside Studio</title>
+<meta name="robots" content="noindex, nofollow"><title>Nadila Abudukelimu · Seaside Studio</title><meta property="og:title" content="Nadila Abudukelimu · Seaside Studio"><meta name="twitter:title" content="Nadila Abudukelimu · Seaside Studio">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23f97896' stroke='%23252444' stroke-linejoin='round' d='M6 1h4v4h4v4h-3l2 3-3 2-2-3-2 3-3-2 2-3H2V5h4z'/%3E%3Cpath fill='%23ffd765' d='M6 6h4v4H6z'/%3E%3C/svg%3E">
 <style>/* Font and icon credits
 Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts)
@@ -332,7 +332,7 @@ svg.glyph{flex:none;display:inline-block;width:1.18em;height:1.18em;fill:current
 .hotspot:is(:hover,:focus-visible) .wink .glyph,.hotspot:focus-visible .wink .glyph{opacity:1;animation:none;transform:scale(1.08)}
 .hotspot:is(:hover,:focus-visible) .wink:after{opacity:1;transform:scale(1.15)}
 .hotspot.quiet .wink{opacity:0}.hotspot.quiet:is(:focus-visible,:hover) .wink{opacity:1}
-#glass{position:absolute;overflow:hidden;transform-origin:0 0;color:var(--pale);isolation:isolate;user-select:none;-webkit-user-select:none;background:#161b37;cursor:pointer;clip-path:url(#curve);-webkit-clip-path:url(#curve)}
+#glass{position:absolute;left:0;top:0;overflow:hidden;transform-origin:0 0;color:var(--pale);isolation:isolate;user-select:none;-webkit-user-select:none;background:#161b37;cursor:pointer;clip-path:url(#curve);-webkit-clip-path:url(#curve)}
 #glass:not(.shown){opacity:0}
 #glass:has(:focus-visible){outline:3px solid var(--glow)}
 #signal{transform-origin:50% 50%;overflow:hidden}
@@ -1736,6 +1736,9 @@ function fitCoast(w,h,rx,ry,v){
 function fitScene(){
  const W=stage.clientWidth,H=stage.clientHeight
  if(!W||!H)return
+ // Keep the painted bezel and the projected glass in one coordinate system
+ // even while mobile browser controls are animating the dynamic viewport.
+ room.style.width=W+'px';room.style.height=H+'px'
  const ratio=W/H,mode=ratio>=1.346?'window':ratio>=.755?'square':'portrait'
  if(art!==plans[mode]){
   art=plans[mode];room.className=mode
@@ -2592,7 +2595,7 @@ function experiencePage(p){
  '</div></section>').join('')+'</div></div>'
 }
 function mailPage(p){
- p.body.innerHTML='<div class="correspondence"><div class="mail-head"><h3>Write to Nadira</h3><span id="imprint">'+obj(5)+'</span></div>'+
+ p.body.innerHTML='<div class="correspondence"><div class="mail-head"><h3>Write to Nadila</h3><span id="imprint">'+obj(5)+'</span></div>'+
  '<div class="address-line"><a href="mailto:'+email+'">'+email+'</a><button aria-label="Copy email address" data-tip="Copy email" class="copy">'+ico('copy')+'</button></div>'+
  '<fieldset><legend>What would you like to talk about?</legend>'+
  topics.map(t=>'<label><input type="checkbox" value="'+t+'"><span>'+t+'</span></label>').join('')+'</fieldset>'+
@@ -2630,12 +2633,12 @@ function cvLinks(){
  return '<div class="reader-buttons"><button class="secondary" data-go="edu">'+ico('file-pdf')+'AI in Education</button><button class="secondary" data-go="data">'+ico('file-pdf')+'Data Science</button></div>'
 }
 function readBody(){
- return '<div class="reading"><div class="rd-header"><h3>Nadira</h3><p>Data Science &amp; Educational Technology</p><a class="jump" href="mailto:'+email+'">'+email+'</a></div>'+
+ return '<div class="reading"><div class="rd-header"><h3>Nadila Abudukelimu</h3><p>Data Science &amp; Educational Technology</p><a class="jump" href="mailto:'+email+'">'+email+'</a></div>'+
   '<div class="resume-link"><b>Download CV</b>'+cvLinks()+'</div>'+
   '<h3 class="rd-heading">Experience</h3>'+jobs.map(([date,name,role,desc])=>'<div class="rd-item"><time>'+date+'</time><div><h4>'+name+'</h4><strong>'+role+'</strong><p>'+desc+'</p></div></div>').join('')+
   '<h3 class="rd-heading">Selected projects</h3>'+cases.map(([tag,name,desc,rows],i)=>'<details><summary>'+obj(i)+'<span><b>'+name+'</b><span>'+desc+'</span></span>'+ico('caret-down')+'</summary><div class="rd-copy">'+
   rows.map(([h,t])=>'<h4>'+h+'</h4><p>'+t+'</p>').join('')+'<button class="jump" data-go="project'+i+'">Try the example '+ico('arrow-up-right')+'</button></div></details>').join('')+
-  '<footer>© 2026 Nadira <button class="jump" data-go="mail">Contact '+ico('envelope-simple')+'</button></footer></div>'
+  '<footer>© 2026 Nadila Abudukelimu <button class="jump" data-go="mail">Contact '+ico('envelope-simple')+'</button></footer></div>'
 }
 function readingPage(p){
  p.body.innerHTML='<div class="rd-controls"><button class="jump show-detail">'+ico('plus')+'Expand projects</button><button class="jump print-btn">'+ico('printer')+'Print</button></div>'+readBody()
@@ -2695,7 +2698,7 @@ function teaPage(p){
   const str=[Math.floor(left/60),left%60].map(t=>String(t).padStart(2,'0')).join(':')
   if($('.clock',b).textContent!==str)$('.clock',b).textContent=str
   const tab=$('[data-go=tea] span:not(.obj)',shelf);if(tab)tab.textContent=str
-  document.title=running?str+' · Tea break':'Nadira · Seaside Studio'
+  document.title=running?str+' · Tea break':'Nadila Abudukelimu · Seaside Studio'
  }
  function sync(){
   for(const x of all('[data-mins]',b))x.setAttribute('aria-pressed',String(+x.dataset.mins===duration/60000))
@@ -3231,14 +3234,21 @@ function openKeys(e){
 document.addEventListener('keydown',openKeys)
 window.addEventListener('hashchange',()=>route())
 let sizeJob=0,layoutW=0
-function resized(){
- cancelAnimationFrame(sizeJob)
- sizeJob=requestAnimationFrame(()=>{
-  if(layoutW!==stage.clientWidth){resetLayout();layoutW=stage.clientWidth}
-  fitScene()
- })
+function syncStage(){
+ const w=stage.clientWidth,h=stage.clientHeight
+ if(!w||!h||(pose&&pose.W===w&&pose.H===h&&pose.top===stage.getBoundingClientRect().top))return
+ if(layoutW!==w){resetLayout();layoutW=w}
+ fitScene()
 }
+function resized(){
+ if(sizeJob)return
+ sizeJob=requestAnimationFrame(()=>{sizeJob=0;syncStage()})
+}
+const stageObserver=window.ResizeObserver?new ResizeObserver(syncStage):null
+stageObserver?.observe(stage)
 window.addEventListener('resize',resized)
+window.visualViewport?.addEventListener('resize',resized)
+window.addEventListener('pageshow',resized)
 systemDark.addEventListener?.('change',e=>{if(!store.get('time')){night=e.matches;setMode();drawStatic();updateSample()}})
 systemMotion.addEventListener?.('change',()=>{reduced=prefersStill();setMotion();runFrames()})
 prepareDownloads()

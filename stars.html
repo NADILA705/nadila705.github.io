@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#240d1c"><meta name="description" content="Nadira’s portfolio in data science and educational technology. Explore curriculum design, interactive demos, AI skills and university research."><meta name="nadira-release" content="V33-natural-eyes"><link rel="preload" as="image" href="gaze-b0.webp"><link rel="preload" as="image" href="gaze-a106.webp"><title>Nadira · A Window of Stars</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23ff95ab' d='M19 2Q20 0 22 3L27 14L39 16L30 25L32 38L20 32L7 38L9 25L1 16L14 14Z'/%3E%3Cpath stroke='%23220f19' stroke-linecap='round' stroke-width='2' d='M15 19v2m10-2v2m-8 2q3 4 6 0' fill='none'/%3E%3C/svg%3E">
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#240d1c"><meta name="description" content="Nadila Abudukelimu’s portfolio in data science and educational technology. Explore curriculum design, interactive demos, AI skills and university research."><meta name="nadira-release" content="V33-natural-eyes"><link rel="preload" as="image" href="gaze-b0.webp"><link rel="preload" as="image" href="gaze-a106.webp"><title>Nadila Abudukelimu · Window of Stars</title><meta property="og:title" content="Nadila Abudukelimu · Window of Stars"><meta name="twitter:title" content="Nadila Abudukelimu · Window of Stars"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23ff95ab' d='M19 2Q20 0 22 3L27 14L39 16L30 25L32 38L20 32L7 38L9 25L1 16L14 14Z'/%3E%3Cpath stroke='%23220f19' stroke-linecap='round' stroke-width='2' d='M15 19v2m10-2v2m-8 2q3 4 6 0' fill='none'/%3E%3C/svg%3E">
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth;--pink:#ffabc7;--ink:#160e14;--pale:#fff3eb;--font:Impact,Haettenschweiler,"Arial Narrow",sans-serif}body,h1,h2,h3,p{margin:0}body{font:16px/1.45 "Helvetica Neue",Arial,sans-serif;background:#110d10;color:var(--pale)}a,button{color:inherit;text-decoration:none;cursor:pointer;font:inherit}button{border:0;background:none;padding:0}button:focus-visible,a:focus-visible{outline:3px solid #da4f81;outline-offset:5px}::selection{background:#ff98bc;color:black}
 .story{height:calc(var(--u) * 324);position:relative}.pin{position:sticky;top:0;height:calc(var(--u) * 100);overflow:hidden;isolation:isolate;background:radial-gradient(ellipse 62% 75% at 50% -10%,#993f5b 0,#471c2d 38%,transparent 80%),#110d10}
@@ -750,6 +750,10 @@ dialog.reader::backdrop{background:#351629;backdrop-filter:none}
 .reader .rd-example h4{font:600 1em/1.35 var(--rd-sans);color:var(--rd-ink)}
 .rd-example p{margin-top:.33em}
 .reader .rd-foot{text-align:center;padding:16px 0 38px;display:flex;gap:.75em;align-items:center;justify-content:center;border-top:1px solid var(--rd-line)}
+@media screen and (max-width:680px){
+ .reader #rd-title{font-size:min(60px,16.25vw)}
+ .reader #rd-title::before{content:"";float:right;width:calc(4% + 68px);height:.9em}
+}
 @media(max-width:680px){
  .reader{font-size:15.5px}
  .reader .rd-top>div{min-height:50px}
@@ -1768,6 +1772,17 @@ body.arrival .pin .waking-garden{visibility:hidden}
  .pin .lunette .window-sky{background-image:var(--upright)}
 }
 
+/* Keep scroll distances stable as mobile browser controls collapse. */
+.scroll-scale{position:absolute;inset:0 auto auto 0;width:0;height:100svh;visibility:hidden;pointer-events:none}
+@supports(height:100dvh){
+ @media screen and (any-pointer:coarse){
+  .story{height:calc(410svh + 100dvh)}
+  .story .pin{height:100dvh}
+ }
+ @media screen and (any-pointer:coarse) and (prefers-reduced-motion:reduce){
+  .story{height:calc(300svh + 100dvh)}
+ }
+}
 body.arrival .pin .rewind-garden{visibility:hidden}.pin.revealing .stage .turntable{filter:none}
 .pin .stage .pointer-portrait{backface-visibility:hidden;transform:translateZ(0)}.pin .stage.away .pointer-portrait{filter:drop-shadow(0 4px 12px #45192764)}.pin.revealing .stage .pointer-portrait{filter:none}
 </style>
@@ -2153,7 +2168,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  -->
 
 <body id="home" class="arrival">
-<div class="story"><div id="path"></div><div id="work"></div><div id="contact"></div><div class="pin"><svg class="leaf-edge" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+<div class="story"><div class="scroll-scale" aria-hidden="true"></div><div id="path"></div><div id="work"></div><div id="contact"></div><div class="pin"><svg class="leaf-edge" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
  <defs>
   <g id="sprig" stroke-width="1.25">
    <path d="M.5 34 Q.5 4 23 2L39 .5 M6 22 Q13 13 28 10"/>
@@ -2358,7 +2373,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   </div>
  </div>
  <div class="lastline">
-  <span>© 2026 Nadira</span>
+  <span>© 2026 Nadila Abudukelimu</span>
   <div><a href="Nadila-AI-Education.pdf" download="Nadila_Education.pdf">Education CV <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-6-6 6 6 6-6"/></svg></a><a href="Nadila-Data-Science.pdf" download="Nadila_Data.pdf">Data CV <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-6-6 6 6 6-6"/></svg></a></div>
   <a href="#home" class="go-top">Back to top <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-6-6 6 6 6-6"/></svg></a>
  </div>
@@ -2467,7 +2482,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </div>
 <div class="rd-page">
  <div class="rd-intro">
-  <div><h1 id="rd-title">Nadira</h1><p class="rd-field">Data Science <span>&amp;</span> Educational Technology</p><a class="rd-address" href="mailto:abudukelimunadila@163.com">abudukelimunadila@163.com</a></div>
+  <div><h1 id="rd-title">Nadila Abudukelimu</h1><p class="rd-field">Data Science <span>&amp;</span> Educational Technology</p><a class="rd-address" href="mailto:abudukelimunadila@163.com">abudukelimunadila@163.com</a></div>
   <div class="rd-files"><svg aria-hidden="true" class="rd-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke-linecap="round" stroke-linejoin="round" color="#ef8994">
  <g class="star-body">
   <path d="M48 9Q50 4 53 9L65 35 92 39Q97 40 92 45L72 63 76 89Q77 95 71 92L49 78 25 90Q19 93 21 86L26 62 7 41Q4 37 9 36L36 33Z" fill="currentColor" stroke="currentColor" stroke-width="3.3"/>
@@ -3004,15 +3019,17 @@ const order=[...new Set([neutral,...range(A,106,120),B(22),A(85),B(90),B(81),B(4
 let cursor=0
 const reader=$('#reading-view')
 const fromReader=()=>location.hash==='#reading'
-let returnTo=0
+const scrollScale=$('.scroll-scale')
+const sectionHeight=()=>scrollScale.getBoundingClientRect().height||$('.pin').clientHeight||1
+let returnTo=0,readerBackPending=false
 function restoreGarden(){
- const top=returnTo*$('.pin').clientHeight
+ const top=returnTo*sectionHeight()
  if(Math.abs(top-scrollY)>.7)window.scrollTo({top,behavior:'instant'})
 }
 function toggleReading(){
  if(fromReader()){
   if(!reader.open){
-   returnTo=window.scrollY/Math.max(1,$('.pin').clientHeight)
+   returnTo=window.scrollY/sectionHeight()
    reader.showModal()
    reader.scrollTop=0
   }
@@ -3027,7 +3044,7 @@ $('.rd-close').onclick=()=>reader.close()
 reader.addEventListener('close',()=>{
  restoreGarden()
  if(fromReader()){
-  if(typeof history.state?.garden==='string')history.back()
+  if(typeof history.state?.garden==='string'){readerBackPending=true;history.back()}
   else try{history.replaceState(null,'',location.pathname+location.search)}catch{location.hash='home'}
  }
  if(!cursor)startFrames()
@@ -3036,7 +3053,18 @@ reader.addEventListener('close',()=>{
 addEventListener('afterprint',()=>{
  if(reader.open)requestAnimationFrame(restoreGarden)
 })
-addEventListener('hashchange',toggleReading)
+addEventListener('hashchange',()=>{
+ const returning=!fromReader()&&(readerBackPending||reader.open)
+ toggleReading()
+ if(!returning)return
+ readerBackPending=false
+ const targetHash=location.hash
+ requestAnimationFrame(()=>{
+  if(reader.open||location.hash!==targetHash)return
+  window.scrollTo({top:returnTo*sectionHeight(),behavior:'instant'})
+  dirty=true
+ })
+})
 toggleReading()
 ;(()=>{
  const pages=Array.from(document.querySelectorAll('.reader details'))
@@ -3098,14 +3126,14 @@ function curve(data){
 }
 function measure(){
  const w=pin.clientWidth,h=pin.clientHeight,m=matchMedia('(orientation:portrait)').matches
- const range=1.41*h,scale=Math.min(2,devicePixelRatio)
+ const stepHeight=sectionHeight(),range=1.41*stepHeight,scale=Math.min(2,devicePixelRatio)
  sky.width=Math.round(w*scale);sky.height=Math.round(h*scale);pen.setTransform(scale,0,0,scale,0,0)
  const points=rows.map(row=>{
   const e=row.querySelector('em')
   return [bio.offsetLeft+row.offsetLeft+e.offsetLeft,bio.offsetTop-bio.offsetHeight/2+row.parentElement.offsetTop+row.offsetTop+e.offsetTop]
  })
  const x=w*(m?.50:.226),y=h*(m?.254:.577),size=m?Math.min(.695*w,.319*h):Math.min(.402*w,.68*h)
- const anchor=$('#path');anchor.style.top=px(range);$('#work').style.top=px(h*2.87)
+ const anchor=$('#path');anchor.style.top=px(range);$('#work').style.top=px(stepHeight*2.87)
  const k=m?Math.min(w/416,h/798):Math.min(w/1300,h/780)
  const [X,Y]=points[0]
  const palm=[x+(m?.301:.28)*size,Math.max(h*(m?.13:.166),y-(m?.389:.418)*size)]
@@ -3131,10 +3159,13 @@ function measure(){
  }
  const arc=curve(flight),rail=curve(line),start=.253
  const split=curve(line.split(' C').slice(0,2).join(' C')).L/rail.L
- geo={w,h,m,k,x,y,size,range,points,arc,rail,palm,split,start}
+ geo={w,h,m,k,x,y,size,range,stepHeight,points,arc,rail,palm,split,start}
  measureShow();measureLetter();prepareGuide();resizeAir();measureInkFrame();dirty=false;was=-1
 }
-new ResizeObserver(()=>dirty=true).observe(pin)
+const sceneObserver=new ResizeObserver(()=>dirty=true)
+sceneObserver.observe(pin)
+sceneObserver.observe(scrollScale)
+addEventListener('pageshow',()=>dirty=true)
 const recalc=new ResizeObserver(()=>dirty=true);recalc.observe(bio);rows.forEach(row=>recalc.observe(row))
 addEventListener('resize',()=>dirty=true);document.fonts.ready.then(()=>dirty=true)
 function bloom(x,y,r,opacity,color='255,83,153'){
@@ -3448,7 +3479,7 @@ $('.fireflies').innerHTML=repeat(46,i=>'<i style="left:'+rn(i+7)*100+'%;top:'+(1
 
 function measureShow(){
  const {w,h,points}=geo
- const tall=w<=h
+ const tall=geo.m
  const targets=(tall?[[.251,.344],[.749,.344],[.251,.674],[.749,.674]]:[[.163,.422],[.342,.665],[.658,.665],[.837,.422]]).map(([x,y])=>[x*w,y*h])
  const order=tall?[0,1,3,2]:[0,1,2,3]
  const [A,B,C,D]=order.map(i=>targets[i])
@@ -3461,7 +3492,7 @@ function measureShow(){
  const stops=targets.map((_,i)=>curve(path.slice(0,order.indexOf(i)+2).join(' ')).L/trail.L)
  geo.gallery={targets,tall,trail,stops}
  objects.forEach((el,i)=>{el.style.left=px(targets[i][0]);el.style.top=px(targets[i][1])})
- if(!motion){$('#path').style.top=h+'px';$('#work').style.top=2*h+'px'}
+ if(!motion){$('#path').style.top=geo.stepHeight+'px';$('#work').style.top=2*geo.stepHeight+'px'}
  nextWas=-1
 }
 function gallery(g){
@@ -5710,13 +5741,21 @@ const firstLight=(()=>{
 })()
 
 
+let lastSection=0
 function draw(now){
  const elapsed=clamp((now-(draw.last||now-16))/1000,.001,.12)
  draw.last=now
- if(dirty||!geo)measure()
+ if(dirty||!geo){
+  const previous=geo
+  measure()
+  if(previous && previous.m!==geo.m && !reader.open && matchMedia('(any-pointer:coarse)').matches){
+   window.scrollTo({top:lastSection*geo.stepHeight,behavior:'instant'})
+  }
+ }
  if(!reader.open&&!dialog.open&&!letter.open&&!document.hidden){
   pointerFace.frame(elapsed)
-  const h=geo.h,unit=Math.max(0,-story.getBoundingClientRect().top/h)
+  const h=geo.h,unit=Math.max(0,-story.getBoundingClientRect().top/geo.stepHeight)
+  lastSection=unit
   if(firstLight.active){
    if(was===-1)render(0,0,0)
    if(firstLight.step(now,elapsed,unit)){was=0;requestAnimationFrame(draw);return}
